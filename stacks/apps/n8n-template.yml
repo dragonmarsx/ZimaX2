@@ -1,0 +1,74 @@
+name: n8n
+networks:
+  n8n_net:
+    driver: bridge
+services:
+  n8n:
+    container_name: n8n  
+    image: n8nio/n8n:${N8N_VERSION}
+    volumes:
+      - ${APPDATA_PATH}/config:/home/node/.n8n
+      - ${FILES_PATH}:/files
+    ports:
+      - 5678:${PORT_MAP}
+    environment:
+      # --- Domain & Proxy Configuration ---
+      N8N_PROTOCOL: ${N8N_PROTOCOL}
+      N8N_HOST: ${N8N_HOST}
+      WEBHOOK_URL: ${N8N_PROTOCOL}://${N8N_HOST}/
+      N8N_PORT: ${PORT_MAP}
+      N8N_PROXY_HOPS: ${N8N_PROXY_HOPS}
+      
+      # --- Allow writing to /files in n8n Container Environment ---
+      N8N_RESTRICT_FILE_ACCESS_TO: /files
+
+      # --- Database Configuration ---
+      DB_TYPE: postgresdb
+      DB_POSTGRESDB_HOST: postgres
+      DB_POSTGRESDB_PORT: 5432
+      DB_POSTGRESDB_DATABASE: ${POSTGRES_DB}
+      DB_POSTGRESDB_USER: ${POSTGRES_USER}
+      DB_POSTGRESDB_PASSWORD: ${POSTGRES_PASSWORD}
+
+      # --- Security & Encryption ---
+      # Generate a random 32-character string (e.g., via `openssl rand -hex 16`)
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY}
+
+      # --- Timezone & Maintenance ---
+      GENERIC_TIMEZONE: ${TZ}
+      TZ: ${TZ}
+      N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS: true
+    restart: 
+      unless-stopped
+    networks:
+      - n8n_net
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  postgres:
+    container_name: n8n-postgres
+    image: postgres:${POSTGRES_VERSION}
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+      TZ: ${TZ}
+    volumes:
+      - ${APPDATA_PATH}/postgres:/var/lib/postgresql/data
+    restart: 
+      unless-stopped
+    networks:
+      - n8n_net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h localhost -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+x-casaos:
+  main: n8n
+  port_map: "${PORT_MAP}"
+  icon: https://cdn.jsdelivr.net/gh/IceWhaleTech/CasaOS-AppStore@gh-pages/apps/org.icewhale.n8n/assets/icon.svg
+  title:
+    en_US: n8n
+    custom: n8n
