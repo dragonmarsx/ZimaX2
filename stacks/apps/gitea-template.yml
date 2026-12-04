@@ -1,0 +1,96 @@
+name: gitea   #YAML tested and verified
+networks:
+  gitea_net:
+    external: false
+
+services:
+  gitea-server:
+    container_name: gitea-server
+    image: docker.gitea.com/gitea:${GITEA_VERSION}
+    volumes:
+      - ${APPDATA_PATH}/data:/data
+      - ${WORK_PATH}/repos:/data/git/repositories
+      - ${WORK_PATH}/lfs:/data/git/lfs
+      - /etc/timezone:/etc/timezone:ro
+      - /etc/localtime:/etc/localtime:ro
+    ports:
+      - ${PORT_MAP}:3000
+      - ${SSH_PORT}:22
+    environment:
+      - USER_UID=${PUID}
+      - USER_GID=${PGID}
+      - GITEA__repository__ROOT=/repos
+      - GITEA__database__DB_TYPE=postgres
+      - GITEA__database__HOST=postgres-db:5432
+      - GITEA__database__NAME=${DB_NAME}
+      - GITEA__database__USER=${DB_USERNAME}
+      - GITEA__database__PASSWD=${DB_PASSWORD}
+      # GITEA__database__PASSWD__FILE=/run/secrets/db_password
+    restart: 
+      unless-stopped
+    networks:
+      - gitea_net
+    depends_on:
+      - postgres-db
+    deploy:
+      resources:
+        reservations:
+          memory: 512MB
+    hostname: gitea-server
+    healthcheck:
+      disable: false
+
+  postgres-db:
+    container_name: gitea-postgres
+    image: docker.io/library/postgres:${POSTGRES_VERSION}
+    volumes:
+      - ${APPDATA_PATH}/postgres:/var/lib/postgresql
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    restart: unless-stopped
+    networks:
+      - gitea_net
+    hostname: gitea-postgres
+x-casaos:
+  id: org.icewhale.gitea
+  main: gitea-server
+  port_map: "${PORT_MAP}"
+  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/gitea.svg
+  title:
+    en_US: Gitea
+    custom: Gitea
+  index: /
+  version: 1.26.2
+  scheme: http
+  hostname: ""
+#version: 28.4.0 and 18 for db #(2026.11)
+
+#mkdir -p /DATA/AppData/gitea
+#ls -ld /DATA/AppData/gitea
+
+
+#ls -ld /DATA/Documents
+#mkdir -p /DATA/Documents/git/repos
+#ls -ld /DATA/Documents/git/repos
+#chown -R 1000:1000 /DATA/Documents/git/repos
+#chmod -R 775 /DATA/Documents/git/repos
+#ls -ld /DATA/Documents/git/repos
+#mkdir -p /DATA/Documents/git/lfs
+#chown -R 1000:1000 /DATA/Documents/git/lfs
+#chmod -R 775 /DATA/Documents/git/lfs
+#ls -ld /DATA/Documents/git/lfs
+
+
+#nano /DATA/AppData/gitea/gitea-compose.yml
+#casaos-cli app-management install -f "/DATA/AppData/gitea/gitea-compose.yml"
+#Initial Configuration page:
+#Data Path*: /data/gitea --> /data/git/
+
+#RE: Gemini conversation https://share.gemini.google/oal6LyLL6b9V
+#Host git.xtera.top
+#  HostName git.xtera.top
+#  User git
+#  Port 2222
+#  IdentityFile ~/.ssh/id_ed25519
