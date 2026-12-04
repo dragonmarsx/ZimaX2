@@ -19,7 +19,6 @@ services:
     environment:
       - USER_UID=${PUID}
       - USER_GID=${PGID}
-      - GITEA__repository__ROOT=/repos
       - GITEA__database__DB_TYPE=postgres
       - GITEA__database__HOST=postgres-db:5432
       - GITEA__database__NAME=${DB_NAME}
