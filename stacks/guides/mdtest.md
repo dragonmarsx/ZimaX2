@@ -1,3 +1,6 @@
+[gitsitezimstaller]: https://git.xtera.top/zimadmin/my-repo-11/raw/branch/main/scripts/zimstaller.sh "Tip: To open in a new tab use Ctrl+click"
+    [gitsiten8nenv]: https://git.xtera.top/zimadmin/my-repo-11/raw/branch/main/scripts/n8n.env "Tip: To open in a new tab use Ctrl+click"
+
 The following is an attempt to mimic **Docker Compose** installs on ZimaOS because it uses an **.env** and a **.yml** file for its installation.  
 
 > [!TIP]
@@ -25,7 +28,8 @@ The following is an attempt to mimic **Docker Compose** installs on ZimaOS becau
 >    3. Then execute this, to copy [![image "open link"](link-external.png)](https://git.xtera.top/zimadmin/my-repo-11/raw/branch/main/scripts/zimstaller.sh) into the machine.  
 >
 >
+
+🧐[**Techienote**](####):
 The expected output of the installer is divide in three parts:
 
-[gitsitezimstaller]: https://git.xtera.top/zimadmin/my-repo-11/raw/branch/main/scripts/zimstaller.sh "Tip: To open in a new tab use Ctrl+click"
-    [gitsiten8nenv]: https://git.xtera.top/zimadmin/my-repo-11/raw/branch/main/scripts/n8n.env "Tip: To open in a new tab use Ctrl+click"
+
