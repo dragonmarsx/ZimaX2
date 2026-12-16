@@ -21,6 +21,8 @@ The following is an attempt to mimic **Docker Compose** installs on ZimaOS becau
 >       ```bash
 >       bash ${SCRIPT_PATH}/zimstaller.sh -immich
 >       ``` 
+>    3. Then execute this, to copy [![image "open link"](link-external.png)](https://git.xtera.top/zimadmin/my-repo-11/raw/branch/main/scripts/zimstaller.sh) into the machine.  
+>
 >
 The expected output of the installer is divide in three parts:
 
