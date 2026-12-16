@@ -13,7 +13,7 @@ The following is an attempt to mimic **Docker Compose** installs on ZimaOS becau
 >       SCRIPT_PATH="/DATA/scripts" && SCRIPT_URL="https://git.xtera.top/zimadmin/my-repo-11/raw/branch/main/scripts/zimstaller.sh"
 >       ```
 >    2. Then execute this, to copy [**Zimstaller** script from project repository↗](https://git.xtera.top/zimadmin/my-repo-11/raw/branch/main/scripts/zimstaller.sh "Tip: To open in a new tab use Ctrl+click") into the machine.
->    3. Also [Clikc here↗ ][gitsite], or [Clikc here↗ ][gitsite/zimstaller.sh] as well.
+>    3. Also [Click here for n8n ↗ ][gitsiten8nenv], or [Clikc here↗ ][gitsitezimstaller] as well.
 >       ```bash
 >       curl -o ${SCRIPT_PATH}/zimstaller.sh -sfL "$SCRIPT_URL" && chmod +x ${SCRIPT_PATH}/zimstaller.sh
 >       ```
@@ -27,4 +27,5 @@ The following is an attempt to mimic **Docker Compose** installs on ZimaOS becau
 >
 The expected output of the installer is divide in three parts:
 
-[gitsite]: https://git.xtera.top/zimadmin/my-repo-11/raw/branch/main/scripts "Tip: To open in a new tab use Ctrl+click"
+[gitsitezimstaller]: https://git.xtera.top/zimadmin/my-repo-11/raw/branch/main/scripts/zimstaller.sh "Tip: To open in a new tab use Ctrl+click"
+    [gitsiten8nenv]: https://git.xtera.top/zimadmin/my-repo-11/raw/branch/main/scripts/n8n.env "Tip: To open in a new tab use Ctrl+click"
