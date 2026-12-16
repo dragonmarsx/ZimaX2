@@ -29,7 +29,7 @@ The following is an attempt to mimic **Docker Compose** installs on ZimaOS becau
 >
 >
 
-🧐[**Techienote**]():
+🧐[**Techienote**](######):
 The expected output of the installer is divide in three parts:
 
 
