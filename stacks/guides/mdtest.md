@@ -1,5 +1,3 @@
-[gitsite]: [https://example.com](https://git.xtera.top/zimadmin/my-repo-11/raw/branch/main/scripts) "Tip: To open in a new tab use Ctrl+click"
-
 The following is an attempt to mimic **Docker Compose** installs on ZimaOS because it uses an **.env** and a **.yml** file for its installation.  
 
 > [!TIP]
@@ -28,3 +26,4 @@ The following is an attempt to mimic **Docker Compose** installs on ZimaOS becau
 >
 The expected output of the installer is divide in three parts:
 
+[gitsite]: https://git.xtera.top/zimadmin/my-repo-11/raw/branch/main/scripts "Tip: To open in a new tab use Ctrl+click"
