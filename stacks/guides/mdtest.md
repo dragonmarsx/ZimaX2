@@ -1,0 +1,26 @@
+The following is an attempt to mimic **Docker Compose** installs on ZimaOS because it uses an **.env** and a **.yml** file for its installation.  
+
+> [!TIP]
+>#### **Installation Setup**  
+>1. As a `root` user, execute existing **zimstaller** bash-script, with parameter `n8n`:
+>    ```bash
+>    bash /DATA/scripts/zimstaller.sh -immich
+>    ```
+>    The installer should start immediately!  
+>    If an error occurs such as: `No such file or directory` is because **zimstaller.sh** not on the path or not in the machine at all. Correct the path or,
+>    1. To get the installer on the machine execute the following: 
+>       ```bash
+>       SCRIPT_PATH="/DATA/scripts" && SCRIPT_URL="https://git.xtera.top/zimadmin/my-repo-11/raw/branch/main/scripts/zimstaller.sh"
+>       ```
+>    2. Then execute this, to copy [**Zimstaller** script from project repository _↗_](https://git.xtera.top/zimadmin/my-repo-11/raw/branch/main/scripts/zimstaller.sh) into the machine.  
+>       ```bash
+>       curl -o ${SCRIPT_PATH}/zimstaller.sh -sfL "$SCRIPT_URL" && chmod +x ${SCRIPT_PATH}/zimstaller.sh
+>       ```
+>    3. The bash script **zimstaller.sh** should be ready for future reuse on the machine.
+>    4. Try to execute again:
+>       ```bash
+>       bash ${SCRIPT_PATH}/zimstaller.sh -immich
+>       ``` 
+>
+The expected output of the installer is divide in three parts:
+
