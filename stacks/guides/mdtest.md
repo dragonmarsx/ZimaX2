@@ -12,12 +12,13 @@ The following is an attempt to mimic **Docker Compose** installs on ZimaOS becau
 >       ```bash
 >       SCRIPT_PATH="/DATA/scripts" && SCRIPT_URL="https://git.xtera.top/zimadmin/my-repo-11/raw/branch/main/scripts/zimstaller.sh"
 >       ```
->    2. Then execute this, to copy [**Zimstaller** script from project repository↗](https://git.xtera.top/zimadmin/my-repo-11/raw/branch/main/scripts/zimstaller.sh "Tip: To open in a new tab use Ctrl+click") into the machine or [Clikc here↗][gitsite/zimstaller.sh] as well.
+>    2. Then execute this, to copy [**Zimstaller** script from project repository↗](https://git.xtera.top/zimadmin/my-repo-11/raw/branch/main/scripts/zimstaller.sh "Tip: To open in a new tab use Ctrl+click") into the machine.
+>    3. Also [Clikc here↗ ][gitsite], or [Clikc here↗ ][gitsite/zimstaller.sh] as well.
 >       ```bash
 >       curl -o ${SCRIPT_PATH}/zimstaller.sh -sfL "$SCRIPT_URL" && chmod +x ${SCRIPT_PATH}/zimstaller.sh
 >       ```
->    3. The bash script **zimstaller.sh** should be ready for future reuse on the machine.
->    4. Try to execute again:
+>    4. The bash script **zimstaller.sh** should be ready for future reuse on the machine.
+>    5. Try to execute again:
 >       ```bash
 >       bash ${SCRIPT_PATH}/zimstaller.sh -immich
 >       ``` 
