@@ -9,7 +9,7 @@ services:
     ports:
       - 80:80
       - 443:443
-      - ${PORT_MAP}:${PORT_MAP}
+      - 81:81
     restart: unless-stopped
     network_mode: bridge
     deploy:
