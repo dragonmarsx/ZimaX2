@@ -1,0 +1,29 @@
+name: nginxproxymanager
+services:
+  nginxproxymanager:
+    container_name: nginxproxymanager
+    image: jc21/nginx-proxy-manager:${NPM_VERSION} 
+    volumes:
+      - ${APPDATA_PATH}/data:/data
+      - ${APPDATA_PATH}/etc/letsencrypt:/etc/letsencrypt    
+    ports:
+      - 80:80
+      - 443:443
+      - ${PORT_MAP}:${PORT_MAP}
+    restart: unless-stopped
+    network_mode: bridge
+    deploy:
+      resources:
+        reservations:
+          memory: 128MB    
+x-casaos:
+  id: org.icewhale.nginxproxymanager
+  main: nginxproxymanager
+  port_map: "${PORT_MAP}"
+  icon: https://cdn.jsdelivr.net/gh/selfhst/icons/svg/nginx-proxy-manager.svg
+  title:
+    en_US: Nginx Proxy Manager
+    custom: Nginx Proxy Manager
+  repo_id: zimaos-appstore
+
+  
